@@ -1,9 +1,4 @@
-#ifndef __MIDDLEEND_VISITOR_UTILS_RENAME_VISITOR_H__
-#define __MIDDLEEND_VISITOR_UTILS_RENAME_VISITOR_H__
 
-#include <middleend/ir_visitor.h>
-#include <middleend/module/ir_instruction.h>
-#include <map>
 
 namespace ME
 {

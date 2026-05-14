@@ -775,15 +775,7 @@ sunyy@sunyy-VMware-Virtual-Platform:~/桌面/lab5-cow4/lab5$
 kern_init() -> proc_init() -> init_main() -> user_main() -> KERNEL_EXECVE() -> kernel_execve() -> do_execve() -> load_icode()
 ```
 
-**详细步骤** 
 
-1. 内核初始化：`kern_init()` 函数在 `init.c` 中定义，是内核启动的入口点。 
-2. 进程系统初始化：在 `kern_init() `中调用 `proc_init()` 初始化进程系统。 
-3. 创建init进程：`proc_init()` 创建两个内核线程 `idleproc`（PID=0）和`initproc`（PID=1，执行`init_main`函数）。 
-4. 创建用户程序加载线程：`init_main()` 函数创建一个执行 `user_main` 函数的内核线程。 
-5. 执行用户程序：`user_main()` 函数通过 `KERNEL_EXECVE()` 宏加载并执行用户程序（默认是`exit`程序）。
-6. 加载用户程序二进制：`KERNEL_EXECVE()` 宏调用 `kernel_execve()` 函数，该函数通过系统调用 `SYS_exec`执行用户程序。 
-7. 建立用户地址空间：最终通过 `load_icode()` 函数建立用户程序的地址空间并加载二进制代码。
 
 ---
 
